@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { siteConfig } from '../content/site';
 import { getFeaturedProjects } from '../content/projects';
@@ -10,6 +10,7 @@ import styles from './HomePage.module.css';
 export function HomePage() {
   const featuredProjects = getFeaturedProjects();
   const heroRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -106,7 +107,17 @@ export function HomePage() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            <img src="/profile.jpeg" alt={siteConfig.name} />
+            <video
+              poster="/hero-poster-960.jpg"
+              autoPlay={!prefersReducedMotion}
+              loop
+              muted
+              playsInline
+              aria-label={siteConfig.name}
+            >
+              <source src="/hero-hevc.mp4" type='video/mp4; codecs="hvc1"' />
+              <source src="/hero.mp4" type="video/mp4" />
+            </video>
           </motion.div>
         </motion.div>
 
