@@ -102,7 +102,7 @@ export function Header() {
     <header className={styles.header}>
       <div className={styles.container}>
         <Link to="/" className={styles.logo}>
-          <img src="/logo.png" alt="" className={styles.logoImage} />
+          <img src="/logo-96.png" alt="" className={styles.logoImage} />
           <span className={styles.logoText}>{siteConfig.name}</span>
         </Link>
 

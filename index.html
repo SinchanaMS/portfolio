@@ -16,7 +16,19 @@
     rel="stylesheet" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="icon" type="image/png" href="/logo-96.png" />
+
+  <!-- Hero poster: on the homepage, start fetching before the JS bundle renders the video -->
+  <script>
+    if (location.pathname === '/') {
+      var l = document.createElement('link');
+      l.rel = 'preload';
+      l.as = 'image';
+      l.href = '/hero-poster-960.jpg';
+      l.setAttribute('fetchpriority', 'high');
+      document.head.appendChild(l);
+    }
+  </script>
 </head>
 
 <body>
