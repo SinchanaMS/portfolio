@@ -3,6 +3,18 @@ import { Link, useLocation } from 'react-router-dom';
 import { navigation, siteConfig } from '../../content/site';
 import styles from './Header.module.css';
 
+/**
+ * Keep the homepage URL in step with the section in view (/#work, /#skills…,
+ * or plain / in the hero). replaceState avoids adding history entries while
+ * scrolling and keeps React Router's history state intact.
+ */
+function syncSectionHash(section: string) {
+  const target = section ? `#${section}` : '';
+  if (window.location.hash === target) return;
+  const url = `${window.location.pathname}${window.location.search}${target}`;
+  window.history.replaceState(window.history.state, '', url);
+}
+
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
@@ -23,28 +35,29 @@ export function Header() {
 
     const sectionIds = ['work', 'experience', 'skills', 'contact'];
 
-    const handleScroll = () => {
-      if (isScrollingRef.current) return;
-
+    const currentSection = () => {
       // Check if at bottom of page
       const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 100;
-      if (atBottom) {
-        setActiveSection('contact');
-        return;
-      }
+      if (atBottom) return 'contact';
 
       const scrollPosition = window.scrollY + window.innerHeight * 0.3;
-
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const element = document.getElementById(sectionIds[i]);
-        if (element && element.offsetTop <= scrollPosition) {
-          setActiveSection(sectionIds[i]);
-          break;
-        }
+        if (element && element.offsetTop <= scrollPosition) return sectionIds[i];
       }
+      return ''; // still in the hero
     };
 
-    handleScroll();
+    const handleScroll = () => {
+      if (isScrollingRef.current) return;
+      const section = currentSection();
+      setActiveSection(section);
+      syncSectionHash(section);
+    };
+
+    // Highlight on load, but leave the URL alone so a refreshed /#section
+    // isn't overwritten before ScrollManager scrolls to it.
+    setActiveSection(currentSection());
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => window.removeEventListener('scroll', handleScroll);
@@ -83,6 +96,7 @@ export function Header() {
         // Disable observer while scrolling
         isScrollingRef.current = true;
         setActiveSection(targetId);
+        syncSectionHash(targetId);
         element.scrollIntoView({ behavior: 'smooth' });
 
         // Re-enable observer after scroll completes
