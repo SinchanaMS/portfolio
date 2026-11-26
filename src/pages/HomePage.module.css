@@ -137,6 +137,80 @@
   }
 }
 
+/* Phones: tighten the hero so the CTA buttons sit in the first screen */
+@media (max-width: 767px) {
+  .hero {
+    align-items: flex-start;
+    padding-top: var(--space-6);
+  }
+
+  .heroInner {
+    gap: var(--space-6);
+  }
+
+  .greeting {
+    margin-bottom: var(--space-2);
+  }
+
+  .nameWrapper {
+    margin-bottom: var(--space-4);
+  }
+
+  .nameChar {
+    font-size: 2.25rem;
+  }
+
+  .taglineIntro {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-3);
+  }
+
+  .tagline {
+    font-size: 0.9375rem;
+    line-height: var(--leading-normal);
+    margin-bottom: var(--space-6);
+  }
+}
+
+/* Short phone screens (e.g. iPhone SE, or Safari with toolbars showing) */
+@media (max-width: 767px) and (max-height: 800px) {
+  .hero {
+    padding-top: var(--space-4);
+  }
+
+  .heroInner {
+    gap: var(--space-4);
+  }
+
+  .heroImage {
+    width: min(240px, 100%);
+  }
+
+  .greeting {
+    font-size: var(--text-xs);
+    margin-bottom: var(--space-1);
+  }
+
+  .nameWrapper {
+    margin-bottom: var(--space-3);
+  }
+
+  .nameChar {
+    font-size: 1.875rem;
+  }
+
+  .taglineIntro {
+    font-size: 0.9375rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .tagline {
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    margin-bottom: var(--space-5);
+  }
+}
+
 /* Decorative Hero Orb */
 .heroOrb {
   position: absolute;
