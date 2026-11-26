@@ -1,0 +1,126 @@
+.compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 960px) {
+  .row {
+    grid-template-columns: 9rem 1fr;
+    gap: var(--space-6);
+    align-items: center;
+  }
+}
+
+.rowLabel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.rowTitle {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  color: var(--color-primary);
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .track {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+  }
+
+}
+
+/* Before: each separate tool is a single dashed node */
+.tool {
+  flex: 1 1 0;
+}
+
+/* A zone represents a tool boundary */
+.zone {
+  position: relative;
+  flex: 1 1 0;
+  padding: var(--space-4);
+  border: 1px dashed var(--d-line);
+  border-radius: var(--radius-lg);
+}
+
+.zoneAccent {
+  padding-top: var(--space-6);
+  border: 1px solid var(--d-accent-line);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.zoneLabel {
+  position: absolute;
+  top: calc(-1 * var(--space-2));
+  left: var(--space-3);
+  padding: 0 var(--space-2);
+  background: var(--color-background);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-secondary);
+}
+
+.zoneAccent .zoneLabel {
+  color: var(--color-accent);
+}
+
+/* The clipboard hand-off between tools */
+.handoff {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+}
+
+.handoff::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px dashed var(--color-secondary);
+}
+
+@media (min-width: 768px) {
+  .handoff {
+    flex: 0 0 4.5rem;
+    min-height: auto;
+  }
+
+  .handoff::before {
+    top: 50%;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    border-left: 0;
+    border-top: 1px dashed var(--color-secondary);
+  }
+}
+
+.handoffLabel {
+  position: relative;
+  padding: 1px var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-background);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-secondary);
+}

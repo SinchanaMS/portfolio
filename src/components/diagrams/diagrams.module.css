@@ -1,0 +1,181 @@
+/*
+ * Shared visual language for case-study diagrams.
+ * Diagrams are semantic HTML laid out with CSS; SVG is used only for connectors.
+ */
+
+/* ---------- Figure frame ---------- */
+
+.figure {
+  --d-line: #b9b2a8;
+  --d-node-bg: var(--color-surface);
+  --d-accent-tint: rgba(109, 76, 91, 0.07);
+  --d-accent-line: rgba(109, 76, 91, 0.45);
+  --d-added: #3f7d58;
+  --d-removed: #b4493f;
+  --d-modified: #c08a2e;
+
+  margin: 0;
+}
+
+/* Neutralise global prose list styles inside diagrams (keeps class specificity low) */
+.figure :where(ul, ol) {
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.figure :where(li) {
+  margin-bottom: 0;
+}
+
+.canvas {
+  position: relative;
+  padding: var(--space-8) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-background);
+  background-image: radial-gradient(rgba(37, 37, 37, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-position: 9px 9px;
+}
+
+@media (min-width: 768px) {
+  .canvas {
+    padding: var(--space-10) var(--space-8);
+  }
+}
+
+.compact .canvas {
+  padding: var(--space-5);
+  background-image: none;
+}
+
+.caption {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-secondary);
+}
+
+.figNum {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+  letter-spacing: var(--tracking-wide);
+}
+
+/* ---------- Nodes ---------- */
+
+.node {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--d-node-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.nodeAccent {
+  border-color: var(--d-accent-line);
+  background: linear-gradient(var(--d-accent-tint), var(--d-accent-tint)), var(--d-node-bg);
+}
+
+.nodeMuted {
+  border-style: dashed;
+  border-color: var(--d-line);
+  background: transparent;
+  box-shadow: none;
+}
+
+.nodeLabel {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-snug);
+  color: var(--color-primary);
+}
+
+.nodeMuted .nodeLabel {
+  color: var(--color-secondary);
+}
+
+.nodeSub {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: var(--leading-normal);
+  color: var(--color-secondary);
+}
+
+.kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--d-accent-tint);
+  color: var(--color-accent);
+}
+
+/* ---------- Linear flow with arrows between steps ---------- */
+
+.flow {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.flow > li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.flow > li > * {
+  flex: 1;
+}
+
+/* Arrow drawn in the gap before every step except the first */
+.flow > li + li::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(-1 * var(--space-8) / 2);
+  width: 1.5rem;
+  height: 0.75rem;
+  background-color: var(--d-line);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath d='M0 6h30M25 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath d='M0 6h30M25 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+@media (min-width: 768px) {
+  .flowRow {
+    flex-direction: row;
+    gap: var(--space-10);
+  }
+
+  .flowRow > li + li::before {
+    left: calc(-1 * var(--space-10) / 2);
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}

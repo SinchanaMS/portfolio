@@ -1,0 +1,361 @@
+/*
+ * Voice AI platform case study layout.
+ * Text stays in a narrow reading column; diagrams break out to a wider measure.
+ */
+
+.article {
+  --wide: 64rem;
+  --prose: 40rem;
+
+  padding-bottom: var(--space-16);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  max-width: calc(var(--wide) + var(--content-padding) * 2);
+  margin: 0 auto;
+  padding: var(--space-12) var(--content-padding) var(--space-16);
+  animation: heroIn 0.6s ease-out both;
+}
+
+.eyebrow {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.title {
+  max-width: 18ch;
+  margin-bottom: var(--space-6);
+  font-size: var(--text-4xl);
+  line-height: var(--leading-tight);
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--text-5xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .title {
+    font-size: var(--text-6xl);
+  }
+}
+
+.lede {
+  max-width: var(--prose);
+  margin-bottom: var(--space-10);
+  font-size: var(--text-xl);
+  line-height: var(--leading-relaxed);
+  color: var(--color-secondary);
+}
+
+.meta {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .meta {
+    grid-template-columns: 1fr 1fr 1.2fr 1.3fr;
+  }
+}
+
+.meta dt {
+  margin-bottom: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.meta dd {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-primary);
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  max-width: calc(var(--wide) + var(--content-padding) * 2);
+  margin: 0 auto;
+  padding: var(--space-12) var(--content-padding);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--space-20);
+  }
+}
+
+.prose {
+  max-width: var(--prose);
+}
+
+.prose p {
+  margin-bottom: var(--space-4);
+  line-height: var(--leading-relaxed);
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.sectionIndex {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+}
+
+.sectionTitle {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-snug);
+}
+
+@media (min-width: 768px) {
+  .sectionTitle {
+    font-size: var(--text-3xl);
+  }
+}
+
+.subTitle {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+@media (min-width: 768px) {
+  .subTitle {
+    font-size: var(--text-xl);
+  }
+}
+
+/* Text + diagram, side by side on wide screens */
+.split {
+  display: grid;
+  gap: var(--space-10);
+}
+
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-12);
+    align-items: center;
+  }
+}
+
+/* Text above a full-width diagram */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* .section is flex; a nested split must not be forced to column */
+.section.split {
+  display: grid;
+}
+
+/* ---------- Voice testing band (given the most visual weight) ---------- */
+
+.band {
+  margin: var(--space-8) 0;
+  padding: var(--space-16) var(--content-padding);
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .band {
+    padding-block: var(--space-24);
+  }
+}
+
+.bandInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  max-width: var(--wide);
+  margin: 0 auto;
+}
+
+/* ---------- Platform scale ---------- */
+
+.scaleBand {
+  margin-top: var(--space-8);
+  padding: var(--space-16) var(--content-padding);
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+}
+
+.scaleInner {
+  display: grid;
+  gap: var(--space-10);
+  max-width: var(--wide);
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .scaleInner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-12);
+    align-items: end;
+  }
+}
+
+.scaleNote {
+  max-width: 32rem;
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-secondary);
+}
+
+.scaleStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.scaleStat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 2px solid var(--color-accent);
+}
+
+.scaleStat dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-5xl);
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+@media (min-width: 1024px) {
+  .scaleStat dd {
+    font-size: var(--text-6xl);
+  }
+}
+
+.scaleStat dt {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-secondary);
+}
+
+/* ---------- Next project (matches the page's wide measure) ---------- */
+
+.projectNav {
+  max-width: calc(var(--wide) + var(--content-padding) * 2);
+  margin: 0 auto;
+  padding: var(--space-16) var(--content-padding) 0;
+}
+
+.nextLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.nextText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.nextLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.nextTitle {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+  color: var(--color-primary);
+  transition: color var(--transition-fast);
+}
+
+@media (min-width: 768px) {
+  .nextTitle {
+    font-size: var(--text-4xl);
+  }
+}
+
+.nextArrow {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-primary);
+  transition: transform var(--transition-base), background-color var(--transition-base),
+    border-color var(--transition-base), color var(--transition-base);
+}
+
+.nextLink:hover .nextTitle,
+.nextLink:focus-visible .nextTitle {
+  color: var(--color-accent);
+}
+
+.nextLink:hover .nextArrow,
+.nextLink:focus-visible .nextArrow {
+  transform: translateX(4px);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    animation: none;
+  }
+}

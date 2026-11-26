@@ -12,13 +12,13 @@ This document tracks content that requires verification before the portfolio can
 | GitHub URL | **MISSING** | Update `siteConfig.links.github` in `src/content/site.ts` |
 | Resume PDF | **MISSING** | Add PDF to `public/` and update `siteConfig.links.resume` |
 
-## Experience - Arrowhead
+## Experience - Arrowhead AI
 
 | Item | Status | Notes |
 |------|--------|-------|
 | Employment dates | **NEEDS VERIFICATION** | Currently shows placeholder |
 | Job title accuracy | **NEEDS VERIFICATION** | "Founding Software Engineer" |
-| Flow DSL editor ownership | **NEEDS VERIFICATION** | Individual vs team contribution |
+| Flow DSL editor ownership | **VERIFIED** | Sole frontend engineer; see Voice AI Platform section |
 | RBAC implementation | **NEEDS VERIFICATION** | Scope of contribution |
 | Next.js website | **NEEDS VERIFICATION** | Confirm performance improvement claims |
 
@@ -31,14 +31,28 @@ This document tracks content that requires verification before the portfolio can
 | Specific integrations | **NEEDS VERIFICATION** | PRD mentions Intercom, Slack, Jira, Google, Gong, HubSpot, Salesforce |
 | Scope of contributions | **NEEDS VERIFICATION** | Individual vs team work |
 
-## Project - Voice AI Platform
+## Project - Voice AI Configuration & Testing Platform
+
+Case study: `src/pages/case-studies/VoiceAIPlatformPage.tsx` at `/work/voice-ai-platform`.
+
+**Confidentiality policy.** The company (Arrowhead AI) may be named; the internal product name may not appear anywhere public (copy, diagrams, filenames, routes). Describe frontend capabilities and engineering decisions at a high level. Do not include operational metrics beyond the two approved figures, internal workflows or processes, how configuration changes reach sessions, diff/versioning backend details, schemas, APIs, protocols, region names or permission models.
 
 | Item | Status | Notes |
 |------|--------|-------|
-| Visual flow editor details | **NEEDS VERIFICATION** | Architecture specifics |
-| Versioning system details | **NEEDS VERIFICATION** | Implementation specifics |
-| User/campaign metrics | **NOT INCLUDED** | Omitted until verified |
-| Screenshots/visuals | **MISSING** | Need sanitized mockups or diagrams |
+| Ownership & role | **VERIFIED** | Founding engineer, sole frontend engineer, built the application from scratch |
+| Previous process | **GENERALISED** | Described only as a fragmented process across separate tools |
+| Configuration editor | **GENERALISED** | Structured interface; configuration format pre-existed; Fig. 2 is purely conceptual |
+| Voice testing | **VERIFIED** | Browser voice testing over WebRTC with live transcript and event activity |
+| Versioning | **GENERALISED** | Frontend for comparison, review, promotion and safeguards; comparison data from existing services |
+| Platform scale | **VERIFIED** | Only 10+ prompt engineers and 60–80 live campaigns, labelled as operational context. No call volumes: the platform supported the engineers configuring and testing campaigns and did not handle production calls |
+| Region-aware behaviour / RBAC | **GENERALISED** | Mentioned in one line; frontend RBAC integration only |
+| Narrative length | **DONE** | ~340 words; six conceptual HTML/CSS diagrams; no screenshots or mockups |
+
+### Still to resolve
+
+- `src/content/experience.ts` (Experience section) still contains operational metrics ("60–80 live campaigns", "up to 30K calls per campaign per day", "hundreds of users") and more specific descriptions than the case study. Not changed in the confidentiality revision.
+- The company website bullet in `experience.ts` ("Next.js 15", "Lighthouse score of ~90") still needs verification.
+- Earlier git commits contain the internal product name and earlier, more detailed drafts. If the repository is public, they are visible in history.
 
 ## Project - Advanced DataTable
 
@@ -66,7 +80,6 @@ This document tracks content that requires verification before the portfolio can
 ## Assets Required
 
 - [ ] Professional photo or avatar (optional)
-- [ ] Project screenshots for Voice AI Platform (sanitized)
 - [ ] Project screenshots for DataTable demo
 - [ ] Project screenshots for Within app
 - [ ] Diagrams for case studies

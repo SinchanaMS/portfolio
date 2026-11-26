@@ -1,0 +1,216 @@
+/*
+ * Mobile: a vertical "metro line" with stations on the left.
+ * Desktop: five columns sharing row tracks via subgrid, so every station sits
+ * on one horizontal line regardless of what is attached above or below it.
+ */
+
+.track {
+  --dot: 0.875rem;
+  --line-x: calc(var(--dot) / 2);
+
+  list-style: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 0 var(--space-8) calc(var(--dot) + var(--space-4));
+}
+
+.stop:last-child {
+  padding-bottom: 0;
+}
+
+/* vertical line segment */
+.stop::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--line-x) - 0.5px);
+  top: var(--space-2);
+  bottom: calc(-1 * var(--space-2));
+  border-left: 1px solid var(--d-line);
+}
+
+.stop:last-child::before {
+  display: none;
+}
+
+.station {
+  order: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.note {
+  order: 2;
+}
+
+.above,
+.below {
+  order: 3;
+  margin-top: var(--space-2);
+}
+
+.dot {
+  position: absolute;
+  left: calc(-1 * (var(--dot) + var(--space-4)));
+  width: var(--dot);
+  height: var(--dot);
+  border: 1.5px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--d-node-bg);
+}
+
+.final .dot {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--d-accent-tint);
+}
+
+.label {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--color-primary);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-secondary);
+}
+
+/* Attachments */
+.decision,
+.safeguard {
+  position: relative;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  text-align: left;
+}
+
+.decision {
+  border: 1px dashed var(--d-accent-line);
+  background: var(--d-node-bg);
+}
+
+.safeguard {
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--d-modified);
+  background: var(--d-node-bg);
+}
+
+.attachTitle {
+  margin: 2px 0 var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-primary);
+}
+
+.attachText {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: var(--leading-relaxed);
+  color: var(--color-secondary);
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 960px) {
+  .track {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto;
+    column-gap: var(--space-5);
+  }
+
+  .stop {
+    grid-row: 1 / span 4;
+    display: grid;
+    grid-template-rows: subgrid;
+    gap: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  .stop::before {
+    display: none;
+  }
+
+  .above {
+    grid-row: 1;
+    align-self: end;
+    margin: 0 0 var(--space-6);
+  }
+
+  /* Attachments span two columns; tethers stay centred on their own station */
+  .decision,
+  .safeguard {
+    width: calc(200% + var(--space-5));
+  }
+
+  .station {
+    grid-row: 2;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .note {
+    grid-row: 3;
+    margin-top: var(--space-2);
+    padding: 0 var(--space-2);
+  }
+
+  .below {
+    grid-row: 4;
+    margin: var(--space-6) 0 0;
+  }
+
+  .dot {
+    position: relative;
+    left: auto;
+    z-index: 1;
+  }
+
+  /* horizontal line through every station */
+  .station::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--dot) / 2);
+    left: calc(-1 * var(--space-5) / 2);
+    right: calc(-1 * var(--space-5) / 2);
+    border-top: 1px solid var(--d-line);
+  }
+
+  .stop:first-child .station::before {
+    left: 50%;
+  }
+
+  .stop:last-child .station::before {
+    right: 50%;
+  }
+
+  /* dashed tether from attachment to station */
+  .decision::after,
+  .safeguard::after {
+    content: '';
+    position: absolute;
+    left: calc((100% - var(--space-5)) / 4);
+    height: var(--space-6);
+    border-left: 1px dashed var(--d-accent-line);
+  }
+
+  .decision::after {
+    top: 100%;
+  }
+
+  .safeguard::after {
+    bottom: 100%;
+    border-left-color: var(--d-modified);
+  }
+}

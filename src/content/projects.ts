@@ -13,11 +13,11 @@ export const projects: Project[] = [
   {
     id: 'voice-ai-platform',
     slug: 'voice-ai-platform',
-    title: 'Voice AI Workflow Platform',
+    title: 'Voice AI Configuration & Testing Platform',
     description:
-      'Internal platform for designing, versioning, and deploying voice AI conversation flows. Features a visual Flow DSL editor, role-based access control, and configuration management.',
-    role: 'Frontend Lead — Founding Software Engineer',
-    technologies: ['React', 'TypeScript', 'Visual Flow Editor', 'RBAC'],
+      'An internal platform for configuring, testing and versioning voice AI workflows, built from scratch at Arrowhead AI.',
+    role: 'Founding Engineer · Sole Frontend Engineer',
+    technologies: ['React', 'TypeScript', 'React Query', 'WebRTC'],
     featured: true,
     status: 'completed',
   },

@@ -1,0 +1,215 @@
+/*
+ * Desktop geometry: three pipeline columns at fixed percentages so the SVG fork
+ * can start under "Live interaction" (centre = 30 + 40 + 15 = 85%).
+ */
+.diagram {
+  --col-a: 30%;
+  --col-b: 40%;
+  --col-c: 30%;
+  --step-gap: 2.5rem;
+
+  position: relative;
+}
+
+/* ---------- Pipeline ---------- */
+
+.pipeline {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.step {
+  position: relative;
+  display: flex;
+}
+
+.step > * {
+  flex: 1;
+}
+
+.step + .step::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(-1 * var(--space-8) / 2);
+  width: 1.5rem;
+  height: 0.75rem;
+  background-color: var(--d-line);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath d='M0 6h30M25 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath d='M0 6h30M25 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+@media (min-width: 960px) {
+  .pipeline {
+    display: grid;
+    grid-template-columns: var(--col-a) var(--col-b) var(--col-c);
+    gap: 0;
+  }
+
+  .step {
+    padding: 0 calc(var(--step-gap) / 2);
+  }
+
+  .step:first-child {
+    padding-left: 0;
+  }
+
+  .step:last-child {
+    padding-right: 0;
+  }
+
+  .step + .step::before {
+    left: 0;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* The persistent connection reads as a "rail" */
+.connection {
+  border-width: 1px 1px 3px;
+  border-bottom-color: var(--color-accent);
+}
+
+/* ---------- Fork into two outputs ---------- */
+
+.fork {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .fork {
+    display: block;
+    width: 100%;
+    height: 3rem;
+    overflow: visible;
+  }
+
+  .fork path {
+    fill: none;
+    stroke: var(--d-line);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.outputs {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 960px) {
+  .outputs {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+    margin-top: 0;
+  }
+}
+
+.transcript,
+.events {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+}
+
+/* Arrow tip where each fork branch lands */
+@media (min-width: 960px) {
+  .transcript::before,
+  .events::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: calc(50% - 4px);
+    width: 7px;
+    height: 7px;
+    border-right: 1px solid var(--d-line);
+    border-bottom: 1px solid var(--d-line);
+    transform: rotate(45deg);
+  }
+}
+
+.transcript {
+  border: 1px solid var(--color-border);
+  background: var(--d-node-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Event log is deliberately darker: a different tool for a different job */
+.events {
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-background);
+}
+
+.events .outTitle {
+  color: var(--color-background);
+}
+
+.events .outKicker {
+  color: rgba(248, 246, 241, 0.6);
+}
+
+.outTitle {
+  margin: var(--space-1) 0 var(--space-4);
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+}
+
+/* Abstract transcript turns: alternating speakers, intentionally textless */
+.turns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.turns span {
+  width: var(--w);
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-border);
+}
+
+.turns .turnAgent {
+  align-self: flex-end;
+  background: var(--d-accent-line);
+  opacity: 0.55;
+}
+
+/* Abstract log rows — intentionally textless, not a fake UI */
+.logRows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.logRows span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logRows span::before {
+  content: '';
+  flex: 0 0 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(248, 246, 241, 0.5);
+}
+
+.logRows span::after {
+  content: '';
+  width: var(--w);
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(248, 246, 241, 0.22);
+}
