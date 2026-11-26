@@ -1,0 +1,91 @@
+.line path,
+.loop,
+.arrow path,
+.loopArrow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line path {
+  stroke: var(--pv-line);
+  stroke-width: 1.5;
+}
+
+/* Plum overlay that "draws" along the connectors on hover */
+.flow path {
+  fill: none;
+  stroke: var(--pv-plum);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(0.6 - var(--hover) * 0.6);
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrow path {
+  stroke: var(--pv-plum);
+  stroke-width: 1.5;
+}
+
+.loop {
+  stroke: var(--pv-mauve);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 5;
+}
+
+.loopArrow {
+  stroke: var(--pv-mauve);
+  stroke-width: 1.25;
+}
+
+.loopLabel {
+  fill: var(--pv-mauve);
+}
+
+.node {
+  fill: #fff;
+  stroke: var(--pv-line);
+  stroke-width: 1;
+}
+
+.barPlum { fill: var(--pv-plum); opacity: 0.75; }
+.barSoft { fill: var(--pv-line); }
+.barSage { fill: var(--pv-sage); opacity: 0.8; }
+
+.wave {
+  fill: var(--pv-plum);
+  opacity: 0.7;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(calc(1 + var(--hover) * 0.25));
+  transition: transform 0.6s ease;
+}
+
+.wave:nth-of-type(even) {
+  transform: scaleY(calc(1 - var(--hover) * 0.2));
+}
+
+.ring {
+  fill: var(--pv-sage-tint);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(1.12 + var(--hover) * 0.14));
+  opacity: calc(0.6 + var(--hover) * 0.4);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+
+.track {
+  stroke: var(--pv-line);
+  stroke-width: 1.5;
+}
+
+.versionPast { fill: var(--pv-mauve); opacity: 0.55; }
+.versionActive { fill: var(--pv-plum); }
+.versionHalo { fill: var(--pv-plum-tint); }
+.versionDraft {
+  fill: var(--pv-paper);
+  stroke: var(--pv-mauve);
+  stroke-width: 1.25;
+  stroke-dasharray: 2 2;
+}

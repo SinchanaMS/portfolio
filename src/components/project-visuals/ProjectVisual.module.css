@@ -1,0 +1,54 @@
+/*
+ * Shared frame + palette for homepage project artwork.
+ * Artwork reads `--hover` (0 → 1) so hover/focus on the whole project card
+ * can drive restrained transitions inside each SVG.
+ */
+.frame {
+  --pv-ivory: #f8f6f1;
+  --pv-paper: #fbfaf7;
+  --pv-ink: #252525;
+  --pv-muted: #8a857e;
+  --pv-line: #d9d3ca;
+  --pv-line-soft: #e8e3db;
+  --pv-plum: #6d4c5b;
+  --pv-plum-tint: rgba(109, 76, 91, 0.1);
+  --pv-mauve: #b48c9e;
+  --pv-mauve-tint: rgba(180, 140, 158, 0.22);
+  --pv-sage: #8fa58c;
+  --pv-sage-tint: rgba(143, 165, 140, 0.22);
+  --hover: 0;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--pv-paper);
+  background-image: radial-gradient(rgba(37, 37, 37, 0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: 8px 8px;
+}
+
+/* Hover or keyboard focus anywhere in the project card animates the artwork. */
+:global(article):hover .frame,
+:global(article):focus-within .frame {
+  --hover: 1;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  fill: var(--pv-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

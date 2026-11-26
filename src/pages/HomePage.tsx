@@ -5,6 +5,7 @@ import { siteConfig } from '../content/site';
 import { getFeaturedProjects } from '../content/projects';
 import { experience } from '../content/experience';
 import { skillCategories } from '../content/skills';
+import { ProjectVisual } from '../components/project-visuals';
 import styles from './HomePage.module.css';
 
 export function HomePage() {
@@ -176,9 +177,7 @@ export function HomePage() {
                 }}
               >
                 <div className={styles.projectVisual}>
-                  <div className={styles.projectPlaceholder}>
-                    <span className={styles.projectNumber}>0{index + 1}</span>
-                  </div>
+                  <ProjectVisual slug={project.slug} />
                 </div>
 
                 <div className={styles.projectInfo}>

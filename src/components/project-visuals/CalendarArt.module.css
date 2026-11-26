@@ -1,0 +1,67 @@
+.day {
+  fill: #fff;
+  stroke: var(--pv-line-soft);
+  stroke-width: 1;
+}
+
+.dayRange {
+  fill: #fff;
+  stroke: var(--pv-mauve);
+  stroke-width: 1;
+  stroke-opacity: 0.5;
+}
+
+.empty {
+  fill: none;
+  stroke: var(--pv-line-soft);
+  stroke-dasharray: 2 3;
+}
+
+.range {
+  fill: var(--pv-mauve-tint);
+}
+
+.dayNum {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  fill: var(--pv-muted);
+}
+
+.dot {
+  fill: var(--pv-sage);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(1 + var(--hover) * 0.35));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.today {
+  fill: none;
+  stroke: var(--pv-plum);
+  stroke-width: 1.5;
+}
+
+.feature {
+  transform: translateY(calc(var(--hover) * -6px));
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featureShadow {
+  fill: rgba(37, 37, 37, 0.05);
+}
+
+.featureCard {
+  fill: #fff;
+  stroke: var(--pv-line);
+  stroke-width: 1;
+}
+
+.featureNum {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  fill: var(--pv-ink);
+}
+
+.pillSage { fill: var(--pv-sage); }
+.pillMauve { fill: var(--pv-mauve); }
+.pillPlum { fill: var(--pv-plum); }
