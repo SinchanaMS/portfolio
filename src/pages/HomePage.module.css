@@ -102,6 +102,11 @@
   }
 }
 
+.nameWord {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
 .nameChar {
   font-size: var(--text-5xl);
   font-family: var(--font-serif);

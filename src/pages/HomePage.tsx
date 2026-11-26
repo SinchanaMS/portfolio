@@ -40,22 +40,31 @@ export function HomePage() {
 
             <div className={styles.nameWrapper}>
               {(siteConfig.name !== 'FULL_NAME_NEEDED' ? siteConfig.name : 'A Software Engineer')
-                .split('')
-                .map((char, i) => (
-                  <motion.span
-                    key={i}
-                    className={styles.nameChar}
-                    initial={{ opacity: 0, y: 40 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: 0.1 + i * 0.03,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    {char === ' ' ? '\u00A0' : char}
-                  </motion.span>
-                ))}
+                .split(' ')
+                .map((word, w, words) => {
+                  // Stagger index continues across words (+1 per space)
+                  const offset = words.slice(0, w).reduce((n, prev) => n + prev.length + 1, 0);
+                  return (
+                    <span key={w} className={styles.nameWord}>
+                      {word.split('').map((char, i) => (
+                        <motion.span
+                          key={i}
+                          className={styles.nameChar}
+                          initial={{ opacity: 0, y: 40 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: 0.5,
+                            delay: 0.1 + (offset + i) * 0.03,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                        >
+                          {char}
+                        </motion.span>
+                      ))}
+                      {w < words.length - 1 && <span className={styles.nameChar}>{'\u00A0'}</span>}
+                    </span>
+                  );
+                })}
             </div>
 
             <motion.p
