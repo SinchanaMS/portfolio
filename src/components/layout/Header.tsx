@@ -72,12 +72,14 @@ export function Header() {
   const handleNavClick = (e: React.MouseEvent, href: string) => {
     setIsMenuOpen(false);
 
-    // Handle hash navigation for same-page links
+    // Smooth-scroll for same-page links. If the section isn't on this page
+    // (e.g. on a case study), let the link navigate home; ScrollManager then
+    // scrolls to the section.
     if (href.startsWith('/#')) {
-      e.preventDefault();
       const targetId = href.replace('/#', '');
       const element = document.getElementById(targetId);
       if (element) {
+        e.preventDefault();
         // Disable observer while scrolling
         isScrollingRef.current = true;
         setActiveSection(targetId);
