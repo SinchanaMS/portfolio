@@ -17,12 +17,12 @@ export const experience: Experience[] = [
     role: 'Software Engineer · Founding Engineer',
     period: 'Mar 2025 – Present',
     description:
-      'Spearheading frontend development for a voice AI call-flow platform, building customer-facing dashboards, and owning the company website.',
+      'Founding engineer and sole frontend engineer. Built the internal platform prompt engineers use to configure, test, version and deploy voice AI workflows, and own the company website.',
     highlights: [
-      'Built a visual Flow DSL editor for authoring, versioning, and deploying voice AI scripts — supporting 60-80 campaigns processing 30K calls/day',
-      'Designed frontend architecture for multi-region product handling region-aware auth, API routing, and data consistency',
-      'Implemented RBAC with 5 roles and resource-level permissions, enabling self-service access for 500+ users',
-      'Built real-time capabilities using WebSockets, SSE, and WebRTC for flow testing and live call streaming',
+      'Built a structured configuration editor for authoring, versioning and deploying voice AI workflows, on a platform supporting 60–80 live campaigns, with up to 30K calls per campaign per day',
+      'Built region-aware frontend behaviour so one application could serve multiple deployment regions',
+      'Implemented frontend RBAC integration, enabling role-based self-service access for hundreds of users',
+      'Built browser-based real-time voice testing with WebRTC, with live transcripts and event logs',
       'Built company website (Next.js 15) with live AI demo, achieving Lighthouse score of ~90',
     ],
     technologies: [
