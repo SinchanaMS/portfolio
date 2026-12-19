@@ -5,3 +5,7 @@ export { TestingEvolution } from './TestingEvolution';
 export { RealtimeDataFlow } from './RealtimeDataFlow';
 export { VersioningLifecycle } from './VersioningLifecycle';
 export { StateEvolution } from './StateEvolution';
+export { WithinArchitecture } from './WithinArchitecture';
+export { CycleConfidence } from './CycleConfidence';
+export { SymptomStates } from './SymptomStates';
+export { RecommendationPipeline } from './RecommendationPipeline';

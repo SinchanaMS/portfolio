@@ -1,0 +1,216 @@
+.diagram {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* ---------- Phones: one column, each step names its lane ---------- */
+
+.grid {
+  position: relative;
+}
+
+.lane {
+  display: none;
+}
+
+.steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  column-gap: var(--space-3);
+  row-gap: var(--space-2);
+  padding-block: var(--space-2);
+}
+
+/* Timeline connecting the step numbers */
+.step::before {
+  content: '';
+  position: absolute;
+  left: calc(1rem - 0.5px);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--d-line);
+}
+
+.step:first-child::before {
+  top: 50%;
+}
+
+.step:last-child::before {
+  bottom: 50%;
+}
+
+.num {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--d-accent-line);
+  border-radius: 999px;
+  background: var(--color-background);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-accent);
+}
+
+.node {
+  grid-column: 2;
+  position: relative;
+}
+
+.laneTag {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.badge {
+  align-self: flex-start;
+  margin-top: var(--space-1);
+  padding: 1px var(--space-2);
+  border-radius: 999px;
+  background: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-background);
+}
+
+/* ---------- Tablet and up: three swimlanes ---------- */
+
+@media (min-width: 768px) {
+  .grid {
+    --gap: var(--space-6);
+
+    display: grid;
+    grid-template-columns: 2rem repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: var(--gap);
+  }
+
+  .lane {
+    display: block;
+    grid-row: 1 / -1;
+    margin-inline: calc(-1 * var(--gap) / 2);
+    padding: 0 var(--space-3) var(--space-3);
+    border-left: 1px dashed var(--color-border);
+  }
+
+  .lane.ui {
+    grid-column: 2;
+  }
+
+  .lane.rules {
+    grid-column: 3;
+    background: var(--d-accent-tint);
+    border-radius: var(--radius-md);
+    padding-top: var(--space-3);
+    border-left: 0;
+  }
+
+  .lane.data {
+    grid-column: 4;
+    border-right: 1px dashed var(--color-border);
+  }
+
+  .lane.ui,
+  .lane.data {
+    padding-top: var(--space-3);
+  }
+
+  .steps {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: subgrid;
+    padding: var(--space-10) 0 var(--space-2);
+  }
+
+  .step {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: var(--gap);
+    align-items: center;
+  }
+
+  .num {
+    grid-row: 1;
+  }
+
+  .node {
+    grid-row: 1;
+  }
+
+  .at_ui {
+    grid-column: 2;
+  }
+
+  .at_rules {
+    grid-column: 3;
+  }
+
+  .at_data {
+    grid-column: 4;
+  }
+
+  /* Lane names are in the headers on wider screens */
+  .laneTag {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* "Calls" connector from the neighbouring lane */
+  .called::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: var(--gap);
+    border-top: 1px dashed var(--d-accent-line);
+  }
+}
+
+/* ---------- Notes ---------- */
+
+.notes {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+}
+
+.notes p {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-secondary);
+}
+
+.notes p > span:first-child {
+  margin-bottom: var(--space-1);
+  color: var(--color-accent);
+}
