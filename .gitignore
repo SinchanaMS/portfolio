@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local content checklist (not published)
+CONTENT_REVIEW.md
