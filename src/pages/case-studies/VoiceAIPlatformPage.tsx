@@ -59,7 +59,7 @@ export function VoiceAIPlatformPage() {
           <p className={p.eyebrow}>Professional work · Arrowhead AI</p>
           <h1 className={p.title}>Building a Voice AI Configuration &amp; Testing Platform</h1>
           <p className={p.lede}>
-            An internal platform that prompt engineers at Arrowhead AI used to configure, test and
+            An internal platform that engineers at Arrowhead AI used to configure, test and
             manage voice AI workflows. As the sole frontend engineer, I built the application from
             scratch, bringing configuration, testing and version management into one workflow.
           </p>
@@ -75,7 +75,7 @@ export function VoiceAIPlatformPage() {
             </div>
             <div>
               <dt>Scale</dt>
-              <dd>10+ prompt engineers · 60–80 live campaigns</dd>
+              <dd>30 engineers · 60–80 live campaigns</dd>
             </div>
             <div>
               <dt>Stack</dt>
@@ -111,7 +111,7 @@ export function VoiceAIPlatformPage() {
               A structured configuration editor
             </SectionHead>
             <p>
-              I built a structured configuration experience that let prompt engineers create and
+              I built a structured configuration experience that let engineers create and
               manage voice AI workflows through a dedicated interface. The configuration format
               already existed. My work was the experience around it.
             </p>
@@ -244,8 +244,8 @@ export function VoiceAIPlatformPage() {
 
             <dl className={p.scaleStats}>
               <div className={p.scaleStat}>
-                <dt>prompt engineers supported by the platform</dt>
-                <dd>10+</dd>
+                <dt>engineers supported by the platform</dt>
+                <dd>30</dd>
               </div>
               <div className={p.scaleStat}>
                 <dt>live campaigns managed using the platform</dt>
