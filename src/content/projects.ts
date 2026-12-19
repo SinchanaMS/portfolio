@@ -22,24 +22,13 @@ export const projects: Project[] = [
     status: 'completed',
   },
   {
-    id: 'advanced-data-table',
-    slug: 'advanced-data-table',
-    title: 'Advanced React DataTable',
-    description:
-      'A performant, virtualized data table component built with React and TypeScript. Handles large datasets with custom virtualization, sorting, and filtering.',
-    role: 'Independent Project',
-    technologies: ['React', 'TypeScript', 'Virtualization', 'Performance'],
-    featured: true,
-    status: 'completed',
-  },
-  {
     id: 'within',
     slug: 'within',
     title: 'Within',
     description:
-      'A private cycle self-understanding application for tracking cycle dates, symptoms, and patterns. Focuses on privacy-conscious data handling and helpful contextual suggestions.',
-    role: 'Product & Engineering',
-    technologies: ['Next.js', 'TypeScript', 'Firebase', 'Tailwind CSS'],
+      'A cycle-aware wellness companion that brings cycle tracking, daily symptom check-ins and practical wellbeing suggestions together, helping people understand their cycle and make sense of how they feel each day.',
+    role: 'Independent project',
+    technologies: ['React', 'TypeScript', 'IndexedDB (Dexie)', 'Vitest'],
     featured: true,
     status: 'in-progress',
   },

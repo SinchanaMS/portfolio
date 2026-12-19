@@ -1,12 +1,10 @@
 import { ReactNode } from 'react';
 import { VoiceWorkflowArt } from './VoiceWorkflowArt';
-import { DataGridArt } from './DataGridArt';
 import { CalendarArt } from './CalendarArt';
 import s from './ProjectVisual.module.css';
 
 const ARTWORK: Record<string, () => ReactNode> = {
   'voice-ai-platform': () => <VoiceWorkflowArt />,
-  'advanced-data-table': () => <DataGridArt />,
   within: () => <CalendarArt />,
 };
 

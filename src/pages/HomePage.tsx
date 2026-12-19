@@ -181,7 +181,12 @@ export function HomePage() {
                 </div>
 
                 <div className={styles.projectInfo}>
-                  <span className={styles.projectRole}>{project.role}</span>
+                  <span className={styles.projectRole}>
+                    {project.role}
+                    {project.status === 'in-progress' && (
+                      <span className={styles.statusPill}>In development</span>
+                    )}
+                  </span>
                   <h3 className={styles.projectTitle}>{project.title}</h3>
                   <p className={styles.projectDescription}>
                     {project.description}

@@ -256,10 +256,10 @@ export function VoiceAIPlatformPage() {
         </section>
 
         <nav className={p.projectNav} aria-label="More projects">
-          <Link to="/work/advanced-data-table" className={p.nextLink}>
+          <Link to="/work/within" className={p.nextLink}>
             <span className={p.nextText}>
               <span className={p.nextLabel}>Next project</span>
-              <span className={p.nextTitle}>Advanced React DataTable</span>
+              <span className={p.nextTitle}>Within</span>
             </span>
             <span className={p.nextArrow} aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
