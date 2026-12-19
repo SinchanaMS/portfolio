@@ -36,7 +36,7 @@ export function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              Frontend Engineer
+              Frontend Engineer · Full-Stack Experience
             </motion.p>
 
             <div className={styles.nameWrapper}>
@@ -83,10 +83,12 @@ export function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              I build frontend systems for complex products — from real-time dashboards
-              to visual editors. I have a soft spot for thoughtful architecture, snappy
-              interfaces, and the little details most people won't notice (but would
-              definitely miss if they were gone).
+              I build frontend systems for complex products — from real-time applications and
+              interactive analytics to workflow configuration tools. I have a soft spot for
+              thoughtful architecture, snappy interfaces, and the little details most people
+              won't notice (but would definitely miss if they were gone). With experience across
+              frontend and backend development, I also enjoy getting under the hood, solving
+              architectural challenges, and building reliable, maintainable products.
             </motion.p>
 
             <motion.div
